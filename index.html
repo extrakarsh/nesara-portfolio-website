@@ -21,7 +21,8 @@
   --ease:cubic-bezier(.22,.8,.28,1);
 }
 *{box-sizing:border-box}
-html{scroll-behavior:smooth}
+html{scroll-behavior:smooth;scroll-padding-top:84px}
+video{transform:translateZ(0);backface-visibility:hidden}
 body{margin:0;font-family:var(--font-body);background:var(--bg);color:var(--body);font-size:16.5px;font-weight:400;line-height:1.65;-webkit-font-smoothing:antialiased;padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
 img,video{display:block;max-width:100%}
 a{color:inherit}
@@ -89,7 +90,7 @@ button{font:inherit;cursor:pointer}
 
 /* ---------- brand marquee ---------- */
 .marquee{background:#fff;border-top:1px solid var(--line);border-bottom:1px solid var(--line);overflow:hidden;padding:18px 0}
-.marquee-track{display:flex;gap:0;width:max-content;animation:scrollX 30s linear infinite}
+.marquee-track{display:flex;gap:0;width:max-content;animation:scrollX 30s linear infinite;will-change:transform}
 .marquee:hover .marquee-track{animation-play-state:paused}
 .marquee-track span{font-family:var(--font-body);font-weight:800;letter-spacing:.24em;text-transform:uppercase;color:#64748b;font-size:.8rem;padding:0 26px;white-space:nowrap;display:flex;align-items:center;gap:52px}
 .marquee-track span::after{content:"";width:7px;height:7px;background:var(--orange);transform:rotate(45deg);flex:none}
@@ -266,6 +267,12 @@ footer{background:#f1f5f9;color:#475569;padding:52px 0 110px;border-top:1px soli
   .btn-call span{display:none}
   .btn-call{width:48px;height:48px;min-height:48px;padding:0;border-radius:50%;flex:none}
   html,body{overflow-x:clip}
+  .nav{backdrop-filter:none;-webkit-backdrop-filter:none;background:rgba(255,255,255,.97)}
+  .btn-ghost,.service-media figcaption{backdrop-filter:none;-webkit-backdrop-filter:none}
+  .strip-card,.service,.form-card,.why-media video.main,.why-media video.small{box-shadow:0 4px 16px rgba(11,31,58,.07)}
+  .float-bar a{box-shadow:0 8px 20px rgba(11,31,58,.16)}
+  .reveal{transition-duration:.45s}
+  .service:hover .service-media video,.g-card:hover video{transform:none}
   .why-media{gap:12px}
   .why-badge{left:12px}
   .form-card{padding:26px 22px}
@@ -758,25 +765,47 @@ footer{background:#f1f5f9;color:#475569;padding:52px 0 110px;border-top:1px soli
   });
 
 
-  /* Videos: play only while on screen; posters carry the layout.
+  /* Videos: play only while on screen, and cap how many decode at once
+     (2 on phones, 3 on desktop) so scrolling stays smooth. The most
+     visible clips win; the rest hold their poster frame.
      Reduced-motion / data-saver visitors get posters + controls instead. */
   var saveData = !!(navigator.connection && navigator.connection.saveData);
   var heroVideo = document.getElementById("hero-video");
   var autoVideos = Array.prototype.slice.call(document.querySelectorAll(".auto-video, .g-card video"));
+  if (heroVideo) autoVideos.unshift(heroVideo);
   if (reduced || saveData) {
     if (heroVideo) { heroVideo.removeAttribute("autoplay"); heroVideo.pause(); heroVideo.controls = true; }
     document.querySelectorAll(".auto-video").forEach(function(v){ v.controls = true; });
   } else if ("IntersectionObserver" in window) {
-    var vio = new IntersectionObserver(function(entries){
-      entries.forEach(function(e){
-        var v = e.target;
-        if (e.isIntersecting) {
-          var pr = v.play(); if (pr && pr.catch) pr.catch(function(){});
-        } else { v.pause(); }
+    var ratios = new Map();
+    var refreshQueued = false;
+    function refreshVideos() {
+      refreshQueued = false;
+      var maxPlaying = window.innerWidth <= 760 ? 2 : 3;
+      var visible = autoVideos
+        .filter(function(v){ return (ratios.get(v) || 0) >= 0.35; })
+        .sort(function(a, b){ return (ratios.get(b) || 0) - (ratios.get(a) || 0); });
+      var winners = visible.slice(0, maxPlaying);
+      autoVideos.forEach(function(v){
+        if (winners.indexOf(v) !== -1) {
+          if (v.paused) { var pr = v.play(); if (pr && pr.catch) pr.catch(function(){}); }
+        } else if (!v.paused) { v.pause(); }
       });
-    }, { threshold: 0.35 });
+    }
+    function queueRefresh() {
+      if (refreshQueued) return;
+      refreshQueued = true;
+      requestAnimationFrame(refreshVideos);
+    }
+    var vio = new IntersectionObserver(function(entries){
+      entries.forEach(function(e){ ratios.set(e.target, e.isIntersecting ? e.intersectionRatio : 0); });
+      queueRefresh();
+    }, { threshold: [0, 0.15, 0.35, 0.6, 0.9], rootMargin: "60px 0px" });
     autoVideos.forEach(function(v){ vio.observe(v); });
-    if (heroVideo) vio.observe(heroVideo);
+    document.addEventListener("visibilitychange", function(){
+      if (document.hidden) autoVideos.forEach(function(v){ v.pause(); });
+      else queueRefresh();
+    });
     document.querySelectorAll(".g-card").forEach(function(card){
       var v = card.querySelector("video");
       v.addEventListener("playing", function(){ card.classList.add("playing"); });

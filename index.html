@@ -62,9 +62,6 @@ button{font:inherit;cursor:pointer}
 /* ---------- hero ---------- */
 .hero{position:relative;background:#ffffff;color:var(--body);overflow:hidden}
 .hero-video-bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 62%}
-.hero-shade{position:absolute;inset:0;background:linear-gradient(90deg,rgba(255,255,255,.97) 0%,rgba(255,255,255,.92) 34%,rgba(255,255,255,.55) 62%,rgba(255,255,255,.28) 100%),linear-gradient(180deg,rgba(255,255,255,.35) 0%,transparent 30%,transparent 68%,rgba(248,250,252,.92) 100%)}
-.pattern-waves{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;opacity:0;transition:opacity 1.2s ease;z-index:2}
-.pattern-waves.on{opacity:1}
 .hero-in{position:relative;z-index:3;padding:84px 0 118px}
 .hero-tag{display:inline-flex;align-items:center;gap:9px;background:rgba(255,255,255,.9);border:1px solid var(--line);color:var(--navy);box-shadow:0 6px 18px rgba(11,31,58,.08);padding:8px 16px;border-radius:999px;font-family:var(--font-body);font-size:.72rem;font-weight:800;letter-spacing:.18em;text-transform:uppercase}
 .hero-tag i{width:8px;height:8px;border-radius:50%;background:#f97316;flex:none}
@@ -245,8 +242,7 @@ footer{background:#f1f5f9;color:#475569;padding:52px 0 110px;border-top:1px soli
   .section{padding:60px 0}
   .hero-in{padding:28px 0 104px}
   .hero-video-bg{object-position:center 60%}
-  .hero-shade{background:linear-gradient(180deg,rgba(255,255,255,.94) 0%,rgba(255,255,255,.88) 55%,rgba(248,250,252,.78) 100%)}
-  .hero h1{font-size:clamp(3.2rem,15.5vw,4.1rem);max-width:11ch;margin-top:14px}
+    .hero h1{font-size:clamp(3.2rem,15.5vw,4.1rem);max-width:11ch;margin-top:14px}
   .rotator{margin:12px 0 10px}
   .hero-sub{line-height:1.55}
   .hero-ctas{margin-top:20px}
@@ -302,8 +298,6 @@ footer{background:#f1f5f9;color:#475569;padding:52px 0 110px;border-top:1px soli
 <!-- HERO -->
 <section class="hero">
   <video class="hero-video-bg" id="hero-video" src="assets/video-01-d8fc7a39.mp4" poster="assets/poster-01-1dc2b045.jpg" autoplay muted loop playsinline preload="auto" aria-label="Nesara excavator silhouetted against the sunset at a work site"></video>
-  <div class="hero-shade" aria-hidden="true"></div>
-  <canvas class="pattern-waves" id="pattern-waves" aria-hidden="true"></canvas>
   <div class="wrap hero-in">
     <p class="hero-tag blur-in"><i></i> Puttur · Dakshina Kannada</p>
     <h1 id="hero-title">Land. Machines. Materials. <span class="accent">One team.</span></h1>
@@ -778,126 +772,6 @@ footer{background:#f1f5f9;color:#475569;padding:52px 0 110px;border-top:1px soli
     });
   }
 
-  /* PatternWaves (React Bits effect, recreated in vanilla WebGL):
-     silk dot-pattern waves over the hero, cursor wake ripples + click splash.
-     Navy ink with orange crests on transparent, faded at the edges. */
-  (function patternWaves(){
-    var canvas = document.getElementById("pattern-waves");
-    if (!canvas) return;
-    var gl = canvas.getContext("webgl", { alpha: true, antialias: false, depth: false, stencil: false });
-    if (!gl) return;
-    var MAXR = 14;
-    var vs = "attribute vec2 p;varying vec2 vUv;void main(){vUv=p*0.5+0.5;gl_Position=vec4(p,0.,1.);}";
-    var fs = [
-      "precision highp float;",
-      "varying vec2 vUv;",
-      "uniform vec2 uRes;uniform float uTime;uniform float uIntro;",
-      "uniform vec4 uRip[" + MAXR + "];",
-      "float silk(vec2 q,float t){",
-      " float v=sin(q.x*2.1+t*0.9)+sin(q.y*2.7-t*0.7)+sin((q.x+q.y)*1.6+t*0.55)+sin(length(q-vec2(2.6,1.4))*2.2-t*0.8);",
-      " return v*0.25;}",
-      "void main(){",
-      " vec2 px=vUv*uRes;",
-      " float spacing=26.0;",
-      " vec2 cell=floor(px/spacing);",
-      " vec2 centre=(cell+0.5)*spacing;",
-      " vec2 q=centre/uRes.y*3.2;",
-      " float h=silk(q,uTime);",
-      " for(int i=0;i<" + MAXR + ";i++){",
-      "  vec4 r=uRip[i];float age=uTime-r.z;",
-      "  if(r.w>0.0&&age>0.0&&age<2.4){",
-      "   float d=distance(centre,r.xy);",
-      "   float ring=sin(d*0.11-age*7.0)*exp(-age*1.7)*exp(-d/190.0);",
-      "   h+=ring*r.w;}}",
-      " float crest=smoothstep(-0.15,0.95,h);",
-      " float radius=mix(0.9,3.8,crest);",
-      " float d=distance(px,centre+vec2(0.0,h*7.0));",
-      " float dot=1.0-smoothstep(radius-0.8,radius+0.8,d);",
-      " vec2 e=min(vUv,1.0-vUv);",
-      " float fade=smoothstep(0.0,0.16,min(e.x,e.y));",
-      " float alpha=dot*mix(0.18,0.88,crest)*fade*uIntro;",
-      " vec3 navy=vec3(0.043,0.122,0.227);",
-      " vec3 orange=vec3(0.918,0.345,0.047);",
-      " vec3 col=mix(navy,orange,smoothstep(0.55,1.05,h));",
-      " gl_FragColor=vec4(col,alpha);",
-      "}"
-    ].join("\n");
-    function shader(type, src){
-      var sh = gl.createShader(type); gl.shaderSource(sh, src); gl.compileShader(sh);
-      return gl.getShaderParameter(sh, gl.COMPILE_STATUS) ? sh : null;
-    }
-    var prog = gl.createProgram();
-    var vsh = shader(gl.VERTEX_SHADER, vs), fsh = shader(gl.FRAGMENT_SHADER, fs);
-    if (!vsh || !fsh) return;
-    gl.attachShader(prog, vsh); gl.attachShader(prog, fsh); gl.linkProgram(prog);
-    if (!gl.getProgramParameter(prog, gl.LINK_STATUS)) return;
-    gl.useProgram(prog);
-    var buf = gl.createBuffer();
-    gl.bindBuffer(gl.ARRAY_BUFFER, buf);
-    gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1,-1, 1,-1, -1,1, 1,1]), gl.STATIC_DRAW);
-    var loc = gl.getAttribLocation(prog, "p");
-    gl.enableVertexAttribArray(loc); gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
-    gl.enable(gl.BLEND); gl.blendFunc(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA);
-    var uRes = gl.getUniformLocation(prog, "uRes");
-    var uTime = gl.getUniformLocation(prog, "uTime");
-    var uIntro = gl.getUniformLocation(prog, "uIntro");
-    var uRip = gl.getUniformLocation(prog, "uRip");
-    var ripples = new Float32Array(MAXR * 4);
-    var ripIdx = 0, start = performance.now(), raf = 0, running = false, visible = true;
-    function now(){ return (performance.now() - start) / 1000 * 0.55; }
-    function resize(){
-      var r = canvas.parentElement.getBoundingClientRect();
-      var dpr = Math.min(window.devicePixelRatio || 1, 1.5);
-      var w = Math.max(2, Math.round(r.width * dpr)), h = Math.max(2, Math.round(r.height * dpr));
-      if (canvas.width !== w || canvas.height !== h) { canvas.width = w; canvas.height = h; gl.viewport(0, 0, w, h); }
-    }
-    function draw(){
-      resize();
-      var t = now();
-      gl.uniform2f(uRes, canvas.width, canvas.height);
-      gl.uniform1f(uTime, t);
-      gl.uniform1f(uIntro, Math.min(1, t / 1.4));
-      gl.uniform4fv(uRip, ripples);
-      gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT);
-      gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
-    }
-    function loop(){ if (!running) return; draw(); raf = requestAnimationFrame(loop); }
-    function setRunning(on){
-      if (on === running) return;
-      running = on;
-      if (on) { canvas.classList.add("on"); raf = requestAnimationFrame(loop); }
-      else cancelAnimationFrame(raf);
-    }
-    function addRipple(clientX, clientY, strength){
-      var r = canvas.getBoundingClientRect();
-      var dpr = canvas.width / Math.max(1, r.width);
-      var i = ripIdx * 4; ripIdx = (ripIdx + 1) % MAXR;
-      ripples[i] = (clientX - r.left) * dpr;
-      ripples[i + 1] = (r.height - (clientY - r.top)) * dpr;
-      ripples[i + 2] = now();
-      ripples[i + 3] = strength;
-      if (reduced) draw();
-    }
-    var hero = canvas.parentElement, lastX = -999, lastY = -999, lastT = 0;
-    hero.addEventListener("pointermove", function(e){
-      var t = performance.now();
-      if (t - lastT < 70) return;
-      if (Math.hypot(e.clientX - lastX, e.clientY - lastY) < 26) return;
-      lastX = e.clientX; lastY = e.clientY; lastT = t;
-      addRipple(e.clientX, e.clientY, 0.6);
-    }, { passive: true });
-    hero.addEventListener("pointerdown", function(e){ addRipple(e.clientX, e.clientY, 1.5); }, { passive: true });
-    window.addEventListener("resize", function(){ if (reduced) draw(); });
-    document.addEventListener("visibilitychange", function(){ setRunning(visible && !document.hidden && !reduced); });
-    if ("IntersectionObserver" in window) {
-      new IntersectionObserver(function(en){
-        visible = en[0].isIntersecting;
-        setRunning(visible && !document.hidden && !reduced);
-      }, { threshold: 0.02 }).observe(canvas);
-    }
-    if (reduced) { resize(); draw(); canvas.classList.add("on"); }
-    else setRunning(true);
-  })();
 
   /* Enquiry form -> WhatsApp */
   document.getElementById("enquiry").addEventListener("submit", function(e){

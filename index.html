@@ -1,0 +1,919 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<meta name="description" content="Nesara — Construction & Earth Movers, Puttur. Real estate development, earth movers and construction materials supply in Puttur, Sullia and Dakshina Kannada.">
+<link rel="icon" type="image/jpeg" href="assets/logo-f9e0dd91.jpg">
+<title>Nesara — Construction &amp; Earth Movers, Puttur</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,500;1,9..144,600;1,9..144,700&family=Archivo:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --navy:#0b1f3a; --navy-2:#102a4d; --ink:#0b1f3a; --body:#334155; --muted:#64748b;
+  --bg:#f8fafc; --surface:#ffffff; --surface-2:#eef3f8; --line:#dfe7f0;
+  --orange:#ea580c; --orange-dark:#c2410c; --orange-soft:#fff1e7;
+  --radius:18px; --shadow:0 18px 44px rgba(11,31,58,.13);
+  --font-display:"Fraunces",Georgia,"Times New Roman",serif;
+  --font-body:"Archivo",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --ease:cubic-bezier(.22,.8,.28,1);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:var(--font-body);background:var(--bg);color:var(--body);font-size:16.5px;font-weight:400;line-height:1.65;-webkit-font-smoothing:antialiased;padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
+img,video{display:block;max-width:100%}
+a{color:inherit}
+h1,h2,h3{font-family:var(--font-display);font-optical-sizing:auto;color:var(--ink);line-height:1.06;margin:0;letter-spacing:-.01em;font-weight:600;text-wrap:balance}
+h1 em,h2 em,h3 em{font-style:italic;font-weight:600;color:var(--orange-dark)}
+p{margin:0}
+.wrap{width:min(1180px,100% - 40px);margin-inline:auto}
+:focus-visible{outline:3px solid var(--orange);outline-offset:3px;border-radius:6px}
+button{font:inherit;cursor:pointer}
+.eyebrow{font-family:var(--font-body);font-size:.75rem;font-weight:800;letter-spacing:.2em;text-transform:uppercase;color:var(--orange-dark);display:flex;align-items:center;gap:10px}
+.eyebrow::before{content:"";width:28px;height:3px;background:var(--orange);border-radius:2px}
+.section{padding:84px 0}
+.section-head{max-width:720px;margin-bottom:42px}
+.section-head h2{font-size:clamp(2rem,4.6vw,3.2rem);font-weight:600;line-height:1.08;margin:16px 0 14px}
+.section-head p{font-size:1.06rem;line-height:1.65}
+
+/* ---------- nav ---------- */
+.nav{position:sticky;top:0;z-index:60;background:color-mix(in srgb,var(--surface) 92%,transparent);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.nav-in{display:flex;align-items:center;gap:18px;min-height:72px}
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none;margin-right:auto}
+.brand img{width:52px;height:46px;object-fit:cover;border-radius:10px;background:#fff}
+.brand b{display:block;font-family:var(--font-display);color:var(--ink);font-size:1.42rem;font-weight:700;letter-spacing:.1em;line-height:1}
+.brand span{display:block;font-size:.62rem;font-weight:800;letter-spacing:.16em;text-transform:uppercase;color:var(--orange-dark);margin-top:4px}
+.nav-links{display:flex;gap:4px}
+.nav-links a{text-decoration:none;font-weight:700;font-size:.78rem;letter-spacing:.08em;text-transform:uppercase;color:var(--body);padding:12px 10px;white-space:nowrap;min-height:44px;display:inline-flex;align-items:center;position:relative}
+.nav-links a::after{content:"";position:absolute;left:13px;right:13px;bottom:7px;height:3px;border-radius:2px;background:var(--orange);transform:scaleX(0);transform-origin:left;transition:transform .25s var(--ease)}
+.nav-links a:hover{color:var(--ink)} .nav-links a:hover::after{transform:scaleX(1)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;min-height:50px;padding:13px 26px;border-radius:999px;border:0;text-decoration:none;font-family:var(--font-body);font-weight:800;font-size:.85rem;letter-spacing:.07em;text-transform:uppercase;transition:transform .22s var(--ease),background .22s,box-shadow .22s;will-change:transform}
+.btn svg{width:19px;height:19px;flex:none}
+.btn-orange{background:var(--orange);color:#fff;box-shadow:0 10px 26px rgba(234,88,12,.32)}
+.btn-orange:hover{background:var(--orange-dark)}
+.btn-ghost{background:rgba(255,255,255,.88);color:var(--navy);border:1.5px solid #cbd5e1;backdrop-filter:blur(6px)}
+.btn-ghost:hover{background:#fff;border-color:var(--orange)}
+.btn-navy{background:#fff;color:var(--navy);border:1.5px solid #cbd5e1}
+.btn-navy:hover{border-color:var(--orange);color:var(--orange-dark)}
+.btn-call{min-height:46px;padding:11px 20px}
+
+/* ---------- hero ---------- */
+.hero{position:relative;background:#ffffff;color:var(--body);overflow:hidden}
+.hero-video-bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 62%}
+.hero-shade{position:absolute;inset:0;background:linear-gradient(90deg,rgba(255,255,255,.97) 0%,rgba(255,255,255,.92) 34%,rgba(255,255,255,.55) 62%,rgba(255,255,255,.28) 100%),linear-gradient(180deg,rgba(255,255,255,.35) 0%,transparent 30%,transparent 68%,rgba(248,250,252,.92) 100%)}
+.pattern-waves{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;opacity:0;transition:opacity 1.2s ease;z-index:2}
+.pattern-waves.on{opacity:1}
+.hero-in{position:relative;z-index:3;padding:84px 0 118px}
+.hero-tag{display:inline-flex;align-items:center;gap:9px;background:rgba(255,255,255,.9);border:1px solid var(--line);color:var(--navy);box-shadow:0 6px 18px rgba(11,31,58,.08);padding:8px 16px;border-radius:999px;font-family:var(--font-body);font-size:.72rem;font-weight:800;letter-spacing:.18em;text-transform:uppercase}
+.hero-tag i{width:8px;height:8px;border-radius:50%;background:#f97316;flex:none}
+.hero h1{color:var(--navy);font-size:clamp(3rem,6vw,5.6rem);font-weight:700;line-height:1.02;max-width:840px;margin:26px 0 10px;text-wrap:initial}
+.hero h1 .word{display:inline-block}
+.hero h1 .accent{font-style:italic;font-weight:600;color:var(--orange-dark)}
+.rotator{display:flex;flex-direction:column;align-items:flex-start;gap:5px;font-size:clamp(1.4rem,3.2vw,1.9rem);line-height:1.15;color:var(--navy);margin:20px 0 18px}
+.rotator .fixed{color:#475569;font-family:var(--font-body);font-size:.72rem;font-weight:800;letter-spacing:.2em;text-transform:uppercase}
+.rot-word{position:relative;display:inline-block;font-family:var(--font-display);font-style:italic;font-weight:600;letter-spacing:-.01em;color:var(--orange-dark);min-width:2ch}
+.rot-word span{display:inline-block}
+.rot-word.out span{animation:rotOut .34s var(--ease) both}
+.rot-word.in span{animation:rotIn .42s var(--ease) both}
+@keyframes rotOut{to{opacity:0;transform:translateY(-14px);filter:blur(5px)}}
+@keyframes rotIn{from{opacity:0;transform:translateY(16px);filter:blur(5px)}}
+.hero-sub{max-width:54ch;color:#334155;font-size:1.1rem;line-height:1.65}
+.hero-ctas{display:flex;flex-wrap:wrap;gap:14px;margin-top:34px}
+.hero-proof{display:flex;flex-wrap:wrap;gap:12px 40px;margin-top:48px;padding-top:26px;border-top:1px solid #cbd5e1;max-width:920px}
+.hero-proof div b .count{font:inherit;letter-spacing:inherit}
+.hero-proof div b{display:block;font-family:var(--font-display);font-size:2.05rem;font-weight:700;letter-spacing:-.01em;color:var(--navy);line-height:1.05}
+.hero-proof div>span{display:block;margin-top:5px;font-size:.7rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:#475569}
+
+/* blur-text reveal */
+.blur-in{animation:blurIn .8s var(--ease) both}
+@keyframes blurIn{from{opacity:0;filter:blur(12px);transform:translateY(18px)}}
+
+/* ---------- brand marquee ---------- */
+.marquee{background:#fff;border-top:1px solid var(--line);border-bottom:1px solid var(--line);overflow:hidden;padding:18px 0}
+.marquee-track{display:flex;gap:0;width:max-content;animation:scrollX 30s linear infinite}
+.marquee:hover .marquee-track{animation-play-state:paused}
+.marquee-track span{font-family:var(--font-body);font-weight:800;letter-spacing:.24em;text-transform:uppercase;color:#64748b;font-size:.8rem;padding:0 26px;white-space:nowrap;display:flex;align-items:center;gap:52px}
+.marquee-track span::after{content:"";width:7px;height:7px;background:var(--orange);transform:rotate(45deg);flex:none}
+@keyframes scrollX{to{transform:translateX(-50%)}}
+
+/* ---------- value strip ---------- */
+.strip{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:-44px;position:relative;z-index:5}
+.strip-card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:26px;box-shadow:var(--shadow);text-decoration:none;transition:transform .25s var(--ease),border-color .25s}
+.strip-card:hover{transform:translateY(-5px);border-color:var(--orange)}
+.strip-card .num{font-family:var(--font-body);font-weight:800;color:var(--orange-dark);font-size:.78rem;letter-spacing:.2em}
+.strip-card h3{font-size:1.5rem;font-weight:600;line-height:1.12;margin:10px 0 8px}
+.strip-card p{font-size:.97rem;line-height:1.62}
+.strip-card .go{margin-top:16px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--orange-dark);font-size:.76rem;display:inline-flex;gap:7px;align-items:center}
+.strip-card .go svg{width:16px;height:16px;transition:transform .25s var(--ease)}
+.strip-card:hover .go svg{transform:translateX(4px)}
+
+/* ---------- services (spotlight) ---------- */
+.services{display:grid;gap:26px}
+.service{position:relative;display:grid;grid-template-columns:minmax(300px,410px) minmax(0,1fr);align-items:center;background:var(--surface);border:1px solid var(--line);border-radius:24px;overflow:hidden;box-shadow:0 10px 34px rgba(11,31,58,.08)}
+.service::before{content:"";position:absolute;inset:0;background:radial-gradient(520px circle at var(--mx,50%) var(--my,50%),rgba(234,88,12,.10),transparent 65%);opacity:0;transition:opacity .35s;pointer-events:none;z-index:2}
+.service:hover::before{opacity:1}
+.service.flip{grid-template-columns:minmax(0,1fr) minmax(300px,410px)}
+.service.flip .service-media{order:2}
+.service-media{position:relative;margin:20px;aspect-ratio:3/4;border-radius:18px;overflow:hidden;background:var(--navy)}
+.service-media video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .7s var(--ease)}
+.service:hover .service-media video{transform:scale(1.05)}
+.service-media figcaption{position:absolute;left:16px;bottom:16px;z-index:2;background:rgba(255,255,255,.92);color:var(--navy);border:1px solid var(--line);font-size:.72rem;font-weight:800;letter-spacing:.1em;text-transform:uppercase;padding:8px 13px;border-radius:999px;backdrop-filter:blur(6px)}
+.service-body{padding:42px 44px;position:relative;z-index:3}
+.service-body .num{font-family:var(--font-body);font-weight:800;color:var(--orange-dark);letter-spacing:.2em;font-size:.75rem}
+.service-body h3{font-size:clamp(1.85rem,3.4vw,2.45rem);font-weight:600;line-height:1.08;margin:12px 0 14px}
+.ticks{list-style:none;margin:20px 0 26px;padding:0;display:grid;gap:11px}
+.ticks li{display:flex;gap:11px;align-items:flex-start;font-size:.98rem}
+.ticks svg{width:20px;height:20px;flex:none;color:var(--orange);margin-top:2px}
+.text-link{font-weight:800;letter-spacing:.08em;text-transform:uppercase;font-size:.8rem;color:var(--orange-dark);text-decoration:none;display:inline-flex;align-items:center;gap:8px;min-height:44px}
+.text-link svg{width:17px;height:17px;transition:transform .25s var(--ease)}
+.text-link:hover svg{transform:translateX(4px)}
+
+/* ---------- why / navy dot grid ---------- */
+.navy-band{background:linear-gradient(180deg,#ffffff 0%,#f1f5f9 100%);color:var(--body);position:relative;overflow:hidden;border-block:1px solid var(--line)}
+.navy-band::before{content:"";position:absolute;inset:0;background-image:radial-gradient(rgba(234,88,12,.28) 1.4px,transparent 1.4px);background-size:26px 26px;opacity:.45;mask-image:linear-gradient(115deg,black 0%,transparent 55%)}
+.navy-band .wrap{position:relative}
+.navy-band h2{color:var(--navy)}
+.why-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:56px;align-items:center}
+.why-points{display:grid;gap:0;margin-top:10px}
+.why-point{display:flex;gap:18px;padding:22px 0;border-bottom:1px solid var(--line)}
+.why-point:last-child{border-bottom:0}
+.why-point .ic{width:50px;height:50px;flex:none;border-radius:14px;background:var(--orange-soft);border:1px solid #fed7aa;display:grid;place-items:center;color:var(--orange-dark)}
+.why-point .ic svg{width:24px;height:24px}
+.why-point h3{color:var(--navy);font-size:1.38rem;font-weight:600;margin-bottom:6px}
+.why-point p{font-size:.96rem}
+.why-media{position:relative;display:grid;grid-template-columns:1fr 1fr;gap:18px;padding-bottom:34px}
+.why-media video.main{width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:22px;background:var(--navy);box-shadow:var(--shadow)}
+.why-media video.small{width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:22px;background:var(--navy);box-shadow:var(--shadow);transform:translateY(34px)}
+.why-badge{position:absolute;left:18px;bottom:0;background:#fff;color:var(--navy);border:1px solid var(--line);border-radius:14px;padding:13px 17px;box-shadow:var(--shadow)}
+.why-badge b{display:block;font-family:var(--font-display);font-size:1.7rem;font-weight:700;line-height:1}
+.why-badge span{display:block;margin-top:4px;font-size:.66rem;font-weight:800;letter-spacing:.13em;text-transform:uppercase;color:var(--muted)}
+
+/* ---------- gallery ---------- */
+.filters{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:28px}
+.chip{min-height:44px;padding:10px 20px;border-radius:999px;border:1.5px solid var(--line);background:var(--surface);color:var(--body);font-family:var(--font-body);font-weight:800;letter-spacing:.08em;text-transform:uppercase;font-size:.76rem;transition:all .22s}
+.chip:hover{border-color:var(--orange);color:var(--ink)}
+.chip[aria-pressed="true"]{background:var(--orange);border-color:var(--orange);color:#fff}
+.gallery{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;perspective:1200px}
+.g-card{position:relative;border:0;padding:0;border-radius:18px;overflow:hidden;aspect-ratio:4/5;background:var(--surface-2);text-align:left;transition:transform .3s var(--ease),box-shadow .3s;transform-style:preserve-3d}
+.g-card video{width:100%;height:100%;object-fit:cover;pointer-events:none;transition:transform .6s var(--ease)}
+.g-card .play-badge{position:absolute;top:14px;right:14px;width:38px;height:38px;border-radius:50%;background:rgba(255,255,255,.92);color:var(--orange-dark);display:grid;place-items:center;box-shadow:0 6px 18px rgba(11,31,58,.25);transition:opacity .3s}
+.g-card .play-badge svg{width:15px;height:15px;margin-left:2px}
+.g-card.playing .play-badge{opacity:0}
+.g-card:hover video{transform:scale(1.07)}
+.g-card .cap{position:absolute;inset:auto 0 0 0;padding:52px 18px 16px;background:linear-gradient(to top,rgba(7,20,38,.88),transparent);color:#fff;transform:translateY(6px);transition:transform .3s var(--ease)}
+.g-card:hover .cap{transform:none}
+.g-card .cap b{display:block;font-family:var(--font-display);font-size:1.18rem;font-weight:600;letter-spacing:-.005em;line-height:1.2}
+.g-card .cap span{display:block;margin-top:3px;font-size:.68rem;font-weight:700;letter-spacing:.13em;text-transform:uppercase;color:#c3d4e8}
+.g-card.hide{display:none}
+.gallery-note{margin-top:24px;display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:20px 24px}
+.gallery-note b{color:var(--ink)}
+.gallery-note p{font-size:1rem}
+
+/* ---------- steps ---------- */
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;counter-reset:step}
+.step{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:30px;position:relative;overflow:hidden}
+.step::after{content:"";position:absolute;left:0;top:0;bottom:0;width:5px;background:var(--orange)}
+.step .n{font-family:var(--font-display);font-style:italic;font-size:3.1rem;font-weight:600;color:var(--surface-2);line-height:1;-webkit-text-stroke:1.5px var(--orange)}
+.step h3{font-size:1.45rem;font-weight:600;margin:16px 0 8px}
+.step p{font-size:.96rem}
+
+/* ---------- contact ---------- */
+.contact{background:linear-gradient(180deg,#fff7ed 0%,#ffffff 72%);color:var(--body);position:relative;overflow:hidden;border-top:1px solid #fed7aa}
+.contact::before{content:"";position:absolute;inset:0;background-image:radial-gradient(rgba(234,88,12,.25) 1.4px,transparent 1.4px);background-size:26px 26px;opacity:.4;mask-image:linear-gradient(245deg,black 0%,transparent 55%)}
+.contact .wrap{position:relative}
+.contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:56px}
+.contact h2{color:var(--navy);font-size:clamp(2.1rem,4.8vw,3.3rem);font-weight:600;line-height:1.07;margin:16px 0 16px}
+.big-phone{display:inline-block;font-family:var(--font-display);font-size:clamp(2.4rem,6vw,3.6rem);font-weight:700;color:var(--navy);text-decoration:none;letter-spacing:-.01em;line-height:1.05;margin:20px 0 8px;transition:color .22s}
+.big-phone:hover{color:var(--orange-dark)}
+.contact-rows{display:grid;gap:14px;margin-top:28px}
+.contact-rows a,.contact-rows div{display:flex;gap:14px;align-items:center;text-decoration:none;background:#fff;border:1px solid var(--line);box-shadow:0 8px 24px rgba(11,31,58,.06);border-radius:14px;padding:15px 18px;min-height:56px;transition:background .22s,border-color .22s}
+.contact-rows a:hover{background:#fff;border-color:var(--orange)}
+.contact-rows svg{width:22px;height:22px;color:var(--orange-dark);flex:none}
+.contact-rows b{font-family:var(--font-display);font-size:1.12rem;font-weight:600;color:var(--navy);display:block;line-height:1.25}
+.contact-rows span{font-size:.86rem;color:#64748b}
+.form-card{background:#fff;color:var(--body);border:1px solid var(--line);border-radius:22px;padding:34px;box-shadow:var(--shadow)}
+.form-card h3{font-size:1.75rem;font-weight:600;margin-bottom:8px}
+.form-card>p{font-size:.94rem;margin-bottom:22px}
+.field{margin-bottom:16px}
+.field label{display:block;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--ink);font-size:.72rem;margin-bottom:8px}
+.field input,.field select,.field textarea{width:100%;min-height:50px;padding:12px 15px;border:1.5px solid #d7e1ec;border-radius:12px;font:inherit;color:#0b1f3a;background:#fbfdff}
+.field textarea{min-height:96px;resize:vertical}
+.field input:focus,.field select:focus,.field textarea:focus{outline:3px solid rgba(234,88,12,.35);border-color:var(--orange)}
+.form-card .btn{width:100%}
+.form-note{font-size:.82rem;color:var(--muted);text-align:center;margin-top:13px}
+
+/* ---------- footer ---------- */
+footer{background:#f1f5f9;color:#475569;padding:52px 0 110px;border-top:1px solid var(--line)}
+.foot{display:flex;flex-wrap:wrap;gap:26px;align-items:center;justify-content:space-between}
+.foot .brand b{color:var(--navy)}
+.foot-links{display:flex;flex-wrap:wrap;gap:6px}
+.foot-links a{text-decoration:none;font-weight:700;font-size:.8rem;letter-spacing:.09em;text-transform:uppercase;padding:12px 12px;min-height:44px;display:inline-flex;align-items:center}
+.foot-links a:hover{color:var(--orange-dark)}
+.foot-small{margin-top:30px;padding-top:22px;border-top:1px solid var(--line);font-size:.87rem;display:flex;flex-wrap:wrap;gap:8px 26px;justify-content:space-between}
+
+/* floating mobile bar */
+.float-bar{position:fixed;left:14px;right:14px;bottom:calc(14px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));z-index:70;display:none;gap:10px}
+.float-bar a{flex:1;min-height:56px;border-radius:16px;display:flex;align-items:center;justify-content:center;gap:9px;font-weight:800;font-size:.85rem;letter-spacing:.08em;text-transform:uppercase;text-decoration:none;box-shadow:0 14px 34px rgba(11,31,58,.18)}
+.float-bar svg{width:21px;height:21px}
+.float-call{background:var(--orange);color:#fff}
+.float-wa{background:#fff;color:#0f7a3d;border:1.5px solid #bbf7d0}
+
+/* lightbox */
+.lightbox{position:fixed;inset:0;z-index:90;background:rgba(248,250,252,.96);backdrop-filter:blur(8px);display:none;place-items:center;padding:22px}
+.lightbox.open{display:grid}
+.lightbox figure{margin:0;max-width:100%;text-align:center}
+.lightbox video{width:min(430px,92vw,calc(80vh * 9 / 16));height:auto;max-height:80vh;object-fit:contain;margin-inline:auto;border-radius:16px;box-shadow:var(--shadow);background:#0b1f3a}
+.lightbox figcaption{font-family:var(--font-display);font-size:1.25rem;color:var(--navy);margin-top:16px;font-weight:600}
+.lb-close{position:absolute;top:18px;right:18px;width:50px;height:50px;border-radius:50%;border:1px solid var(--line);background:#fff;color:var(--navy);box-shadow:var(--shadow);font-size:1.3rem}
+
+/* reveal on scroll */
+.reveal{transform:translateY(22px);transition:transform .65s var(--ease)}
+.reveal.in{transform:none}
+.reveal.d1{transition-delay:.08s}.reveal.d2{transition-delay:.16s}.reveal.d3{transition-delay:.24s}
+
+@media (max-width:1060px){
+  .nav-links{display:none}
+  .gallery{grid-template-columns:repeat(3,1fr)}
+  .why-grid,.contact-grid{grid-template-columns:1fr;gap:44px}
+  .why-media{max-width:600px}
+  .service{grid-template-columns:minmax(260px,340px) minmax(0,1fr)}
+  .service.flip{grid-template-columns:minmax(0,1fr) minmax(260px,340px)}
+}
+@media (max-width:760px){
+  .section{padding:60px 0}
+  .hero-in{padding:28px 0 104px}
+  .hero-video-bg{object-position:center 60%}
+  .hero-shade{background:linear-gradient(180deg,rgba(255,255,255,.94) 0%,rgba(255,255,255,.88) 55%,rgba(248,250,252,.78) 100%)}
+  .hero h1{font-size:clamp(3.2rem,15.5vw,4.1rem);max-width:11ch;margin-top:14px}
+  .rotator{margin:12px 0 10px}
+  .hero-sub{line-height:1.55}
+  .hero-ctas{margin-top:20px}
+  .hero-proof{gap:18px 28px}
+  .brand b{font-size:1.28rem}
+  .brand span{font-size:.56rem}
+  .strip{grid-template-columns:1fr;margin-top:-56px}
+  .service,.service.flip{grid-template-columns:1fr}
+  .service.flip .service-media{order:0}
+  .service-media{margin:16px 16px 4px;aspect-ratio:4/5}
+  .service-body{padding:24px 24px 32px}
+  .steps{grid-template-columns:1fr}
+  .gallery{grid-template-columns:repeat(2,1fr);gap:12px}
+  .float-bar{display:flex}
+  .btn-call span{display:none}
+  .btn-call{padding:11px 15px}
+  .why-media{gap:12px}
+  .why-badge{left:12px}
+  .form-card{padding:26px 22px}
+  footer{padding-bottom:130px}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation-duration:.001s!important;animation-iteration-count:1!important;transition-duration:.001s!important}
+  .reveal{opacity:1;transform:none}
+  .marquee-track{animation:none;flex-wrap:wrap;width:auto}
+}
+</style>
+</head>
+<body>
+
+<header class="nav">
+  <div class="wrap nav-in">
+    <a class="brand" href="#top" aria-label="Nesara — home">
+      <img src="assets/logo-f9e0dd91.jpg" alt="Nesara logo">
+      <span style="margin:0"><b>NESARA</b><span>Construction &amp; Earth Movers</span></span>
+    </a>
+    <nav class="nav-links" aria-label="Main">
+      <a href="#services">Services</a>
+      <a href="#why">Why Nesara</a>
+      <a href="#fleet">Fleet &amp; Work</a>
+      <a href="#process">How It Works</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <a class="btn btn-orange btn-call magnet" href="tel:+919449929214">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.79 19.79 0 0 1 2.12 4.18 2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+      <span>94499 29214</span>
+    </a>
+  </div>
+</header>
+
+<main id="top">
+<!-- HERO -->
+<section class="hero">
+  <video class="hero-video-bg" id="hero-video" src="assets/video-01-d8fc7a39.mp4" poster="assets/poster-01-1dc2b045.jpg" autoplay muted loop playsinline preload="auto" aria-label="Nesara excavator silhouetted against the sunset at a work site"></video>
+  <div class="hero-shade" aria-hidden="true"></div>
+  <canvas class="pattern-waves" id="pattern-waves" aria-hidden="true"></canvas>
+  <div class="wrap hero-in">
+    <p class="hero-tag blur-in"><i></i> Puttur · Dakshina Kannada</p>
+    <h1 id="hero-title">Land. Machines. Materials. <span class="accent">One team.</span></h1>
+    <p class="rotator"><span class="fixed">We handle</span> <span class="rot-word" id="rot-word"><span>Real Estate Development</span></span></p>
+    <p class="hero-sub blur-in" style="animation-delay:.35s">Nesara is Puttur's construction and earth-moving team — developing land, preparing sites with our own excavator fleet, and supplying construction materials by tipper, all coordinated through one call.</p>
+    <div class="hero-ctas blur-in" style="animation-delay:.5s">
+      <a class="btn btn-orange magnet" href="tel:+919449929214">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.79 19.79 0 0 1 2.12 4.18 2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+        Call 94499 29214
+      </a>
+      <a class="btn btn-ghost magnet" href="#services">View Services
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M19 12l-7 7-7-7"/></svg>
+      </a>
+    </div>
+    <div class="hero-proof blur-in" style="animation-delay:.65s">
+      <div><b><span class="count" data-count="3">3</span></b><span>services, one team</span></div>
+      <div><b><span class="count" data-count="3500" data-suffix="+">3,500+</span></b><span>Instagram followers</span></div>
+      <div><b><span class="count" data-count="198">198</span></b><span>posts of our work</span></div>
+      <div><b>Puttur</b><span>based in Dakshina Kannada</span></div>
+    </div>
+  </div>
+</section>
+
+<div class="marquee" aria-hidden="true">
+  <div class="marquee-track" id="marquee-track">
+    <span>Tata Hitachi</span><span>SDLG</span><span>Komatsu</span><span>Eicher</span><span>Tata</span><span>Own Fleet</span><span>Puttur · Sullia</span>
+  </div>
+</div>
+
+<!-- VALUE STRIP -->
+<div class="wrap">
+  <div class="strip">
+    <a class="strip-card reveal" href="#real-estate">
+      <span class="num">01</span><h3>Real Estate <em>Development</em></h3>
+      <p>Land and plot development around Puttur and Sullia, with local knowledge of the ground.</p>
+      <span class="go">Explore <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+    </a>
+    <a class="strip-card reveal d1" href="#earth-movers">
+      <span class="num">02</span><h3>Earth <em>Movers</em></h3>
+      <p>Our own excavators for digging, levelling and site preparation — ready when your project is.</p>
+      <span class="go">Explore <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+    </a>
+    <a class="strip-card reveal d2" href="#materials">
+      <span class="num">03</span><h3>Materials <em>Supply</em></h3>
+      <p>Tipper fleet moving construction material from quarry and crushing plant straight to your site.</p>
+      <span class="go">Explore <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+    </a>
+  </div>
+</div>
+
+<!-- SERVICES -->
+<section class="section" id="services">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <p class="eyebrow">What we do</p>
+      <h2>Three services. <em>One phone call.</em></h2>
+      <p>Most projects need land, machines and materials at different stages. With Nesara, the same local team coordinates all three — so nothing waits on a stranger's schedule.</p>
+    </div>
+    <div class="services">
+
+      <article class="service spotlight reveal" id="real-estate">
+        <figure class="service-media" style="margin:0">
+          <video class="auto-video" src="assets/video-02-f53d6934.mp4" poster="assets/poster-02-8d4afa6f.jpg" muted loop playsinline preload="none" aria-label="Aerial video of land near Paichar, Sullia" style="object-position:center 16%"></video>
+          <figcaption>Land near Paichar, Sullia</figcaption>
+        </figure>
+        <div class="service-body">
+          <span class="num">01 — REAL ESTATE</span>
+          <h3>Real Estate <em>Development</em></h3>
+          <p>We help land and projects take shape in and around Puttur and Sullia — including a 6-acre plot near Paichar, Sullia shown in our reels for residential, commercial and industrial possibilities.</p>
+          <ul class="ticks">
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>Plot and land development around Puttur &amp; Sullia</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>Residential, commercial and industrial possibilities</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>Local knowledge of the area and its ground</li>
+          </ul>
+          <a class="text-link" href="https://wa.me/919449929214?text=Hello%20Nesara%2C%20I%20want%20to%20ask%20about%20land%20%2F%20plot%20development." target="_blank" rel="noopener">Ask about a plot <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        </div>
+      </article>
+
+      <article class="service flip spotlight reveal" id="earth-movers">
+        <figure class="service-media" style="margin:0">
+          <video class="auto-video" src="assets/video-03-c15e6454.mp4" poster="assets/poster-03-8b9e2f3e.jpg" muted loop playsinline preload="none" aria-label="Video of a Nesara Tata Hitachi excavator at work" style="object-position:center 50%"></video>
+          <figcaption>Tata Hitachi excavator at work</figcaption>
+        </figure>
+        <div class="service-body">
+          <span class="num">02 — EARTH MOVERS</span>
+          <h3>Earth <em>Movers</em></h3>
+          <p>Our own excavator fleet — Tata Hitachi, SDLG and Komatsu machines you can see at work across our Instagram — handles the heavy groundwork so your project starts on solid, ready ground.</p>
+          <ul class="ticks">
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>Digging and excavation</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>Levelling and site preparation</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>Own fleet — no waiting on hired machines</li>
+          </ul>
+          <a class="text-link" href="https://wa.me/919449929214?text=Hello%20Nesara%2C%20I%20need%20an%20excavator%20%2F%20earth-moving%20work." target="_blank" rel="noopener">Book earth-moving work <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        </div>
+      </article>
+
+      <article class="service spotlight reveal" id="materials">
+        <figure class="service-media" style="margin:0">
+          <video class="auto-video" src="assets/video-04-d4662ea4.mp4" poster="assets/poster-04-fe23e9b9.jpg" muted loop playsinline preload="none" aria-label="Video of the stone-crushing plant and a Nesara tipper" style="object-position:center 50%"></video>
+          <figcaption>Stone-crushing plant</figcaption>
+        </figure>
+        <div class="service-body">
+          <span class="num">03 — MATERIALS</span>
+          <h3>Construction Materials <em>Supply</em></h3>
+          <p>Our Eicher and Tata tipper fleet moves construction material from quarry and stone-crushing plant straight to your site — load after load, keeping your work moving without waiting.</p>
+          <ul class="ticks">
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>Material moved from quarry &amp; crushing plant</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>Eicher and Tata tipper fleet</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>Delivered directly to your site</li>
+          </ul>
+          <a class="text-link" href="https://wa.me/919449929214?text=Hello%20Nesara%2C%20I%20need%20construction%20materials%20supplied%20to%20my%20site." target="_blank" rel="noopener">Order materials <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        </div>
+      </article>
+
+    </div>
+  </div>
+</section>
+
+<!-- WHY -->
+<section class="section navy-band" id="why">
+  <div class="wrap why-grid">
+    <div class="reveal">
+      <p class="eyebrow">Why Nesara</p>
+      <h2 style="font-size:clamp(2rem,4.6vw,3.2rem);margin:16px 0 10px">Instead of calling three different people, make <em>one call.</em></h2>
+      <div class="why-points">
+        <div class="why-point">
+          <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg></span>
+          <div><h3>One local team</h3><p>Land, machines and materials coordinated by the same team in Puttur — groundwork managed from start to finish.</p></div>
+        </div>
+        <div class="why-point">
+          <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 3h15v13H1zM16 8h4l3 3v5h-7V8z"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg></span>
+          <div><h3>Our own fleet</h3><p>Excavators and tippers carry the Nesara name. The fleet is maintained, blessed every Ayudha Puja, and ready for the next job, season after season.</p></div>
+        </div>
+        <div class="why-point">
+          <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13S3 17 3 10a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg></span>
+          <div><h3>Rooted in Puttur &amp; Sullia</h3><p>Based in Puttur, Dakshina Kannada — we know the roads, the plots and the ground your project stands on.</p></div>
+        </div>
+      </div>
+    </div>
+    <div class="why-media reveal d1">
+      <video class="main auto-video" src="assets/video-05-923b3696.mp4" poster="assets/poster-05-f9c03d17.jpg" muted loop playsinline preload="none" aria-label="Aerial video of the Nesara fleet gathered for Ayudha Puja" style="object-position:center 30%"></video>
+      <video class="small auto-video" src="assets/video-06-921dc2e5.mp4" poster="assets/poster-06-0e21dcb2.jpg" muted loop playsinline preload="none" aria-label="Video of a new Nesara Eicher tipper being blessed" style="object-position:center 55%"></video>
+      <div class="why-badge"><b>198</b><span>work posts on Instagram</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- GALLERY -->
+<section class="section" id="fleet">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <p class="eyebrow">Fleet &amp; work</p>
+      <h2>See the <em>machines</em> at work</h2>
+      <p>Real clips from Nesara's own Instagram — excavators, tippers, quarry, crushing plant and land, playing as you scroll. Tap any video to watch it larger.</p>
+    </div>
+    <div class="filters reveal" role="group" aria-label="Filter gallery">
+      <button class="chip" data-filter="all" aria-pressed="true">All</button>
+      <button class="chip" data-filter="excavators" aria-pressed="false">Excavators</button>
+      <button class="chip" data-filter="tippers" aria-pressed="false">Tipper Fleet</button>
+      <button class="chip" data-filter="sites" aria-pressed="false">Sites &amp; Land</button>
+    </div>
+    <div class="gallery" id="gallery">
+      <button class="g-card tilt reveal" data-cat="excavators" data-title="Excavator at sunset" data-sub="Nesara earth movers fleet" data-video="assets/video-07-1e7090b6.mp4" data-poster="assets/poster-07-f76d30cb.jpg"><video src="assets/video-07-1e7090b6.mp4" poster="assets/poster-07-f76d30cb.jpg" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1" style="object-position:center 65%"></video><span class="play-badge" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M6 4l14 8-14 8z"/></svg></span><span class="cap"><b>Excavator at sunset</b><span>Earth movers fleet</span></span></button>
+      <button class="g-card tilt reveal d1" data-cat="excavators" data-title="Quarry loading" data-sub="Excavator loading a tipper in the quarry" data-video="assets/video-08-119d871a.mp4" data-poster="assets/poster-08-0758a724.jpg"><video src="assets/video-08-119d871a.mp4" poster="assets/poster-08-0758a724.jpg" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1" style="object-position:center 85%"></video><span class="play-badge" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M6 4l14 8-14 8z"/></svg></span><span class="cap"><b>Quarry loading</b><span>Excavator + tipper</span></span></button>
+      <button class="g-card tilt reveal d2" data-cat="tippers" data-title="Tipper convoy" data-sub="Nesara dump trucks on the road" data-video="assets/video-09-eec4d99d.mp4" data-poster="assets/poster-09-794e5a88.jpg"><video src="assets/video-09-eec4d99d.mp4" poster="assets/poster-09-794e5a88.jpg" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1" style="object-position:center 70%"></video><span class="play-badge" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M6 4l14 8-14 8z"/></svg></span><span class="cap"><b>Tipper convoy</b><span>On the road</span></span></button>
+      <button class="g-card tilt reveal d3" data-cat="sites" data-title="Land near Paichar, Sullia" data-sub="Aerial view from our reel" data-video="assets/video-02-f53d6934.mp4" data-poster="assets/poster-02-8d4afa6f.jpg"><video src="assets/video-02-f53d6934.mp4" poster="assets/poster-02-8d4afa6f.jpg" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1" style="object-position:center 20%"></video><span class="play-badge" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M6 4l14 8-14 8z"/></svg></span><span class="cap"><b>Land near Paichar, Sullia</b><span>Real estate development</span></span></button>
+      <button class="g-card tilt reveal" data-cat="excavators" data-title="Tata Hitachi at work" data-sub="Nesara Earth Movers" data-video="assets/video-03-c15e6454.mp4" data-poster="assets/poster-03-8b9e2f3e.jpg"><video src="assets/video-03-c15e6454.mp4" poster="assets/poster-03-8b9e2f3e.jpg" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1" style="object-position:center 50%"></video><span class="play-badge" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M6 4l14 8-14 8z"/></svg></span><span class="cap"><b>Tata Hitachi at work</b><span>Nesara Earth Movers</span></span></button>
+      <button class="g-card tilt reveal d1" data-cat="sites" data-title="Stone-crushing plant" data-sub="Materials supply" data-video="assets/video-04-d4662ea4.mp4" data-poster="assets/poster-04-fe23e9b9.jpg"><video src="assets/video-04-d4662ea4.mp4" poster="assets/poster-04-fe23e9b9.jpg" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1" style="object-position:center 50%"></video><span class="play-badge" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M6 4l14 8-14 8z"/></svg></span><span class="cap"><b>Stone-crushing plant</b><span>Materials supply</span></span></button>
+      <button class="g-card tilt reveal d2" data-cat="tippers" data-title="Tipper on a green road" data-sub="Material on the move" data-video="assets/video-10-3fba5a5d.mp4" data-poster="assets/poster-10-a2446d1d.jpg"><video src="assets/video-10-3fba5a5d.mp4" poster="assets/poster-10-a2446d1d.jpg" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1" style="object-position:center 80%"></video><span class="play-badge" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M6 4l14 8-14 8z"/></svg></span><span class="cap"><b>Tipper on a green road</b><span>Material on the move</span></span></button>
+      <button class="g-card tilt reveal d3" data-cat="tippers" data-title="Fleet from above" data-sub="Ayudha Puja fleet gathering" data-video="assets/video-11-c00ed54b.mp4" data-poster="assets/poster-11-f1d03183.jpg"><video src="assets/video-11-c00ed54b.mp4" poster="assets/poster-11-f1d03183.jpg" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1" style="object-position:center 35%"></video><span class="play-badge" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M6 4l14 8-14 8z"/></svg></span><span class="cap"><b>Fleet from above</b><span>Ayudha Puja gathering</span></span></button>
+      <button class="g-card tilt reveal" data-cat="tippers" data-title="Ayudha Puja fleet" data-sub="The decorated fleet, blessed for the year" data-video="assets/video-05-923b3696.mp4" data-poster="assets/poster-05-f9c03d17.jpg"><video src="assets/video-05-923b3696.mp4" poster="assets/poster-05-f9c03d17.jpg" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1" style="object-position:center 25%"></video><span class="play-badge" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M6 4l14 8-14 8z"/></svg></span><span class="cap"><b>Ayudha Puja fleet</b><span>Blessed for the year</span></span></button>
+      <button class="g-card tilt reveal d1" data-cat="tippers" data-title="Night run" data-sub="Tata truck after dark" data-video="assets/video-12-b7715c8c.mp4" data-poster="assets/poster-12-a909851d.jpg"><video src="assets/video-12-b7715c8c.mp4" poster="assets/poster-12-a909851d.jpg" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1" style="object-position:center 100%"></video><span class="play-badge" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M6 4l14 8-14 8z"/></svg></span><span class="cap"><b>Night run</b><span>Tata truck after dark</span></span></button>
+      <button class="g-card tilt reveal d2" data-cat="tippers" data-title="New tipper joins the fleet" data-sub="Blessed before first work" data-video="assets/video-06-921dc2e5.mp4" data-poster="assets/poster-06-0e21dcb2.jpg"><video src="assets/video-06-921dc2e5.mp4" poster="assets/poster-06-0e21dcb2.jpg" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1" style="object-position:center 55%"></video><span class="play-badge" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M6 4l14 8-14 8z"/></svg></span><span class="cap"><b>New tipper joins the fleet</b><span>Blessed before first work</span></span></button>
+      <button class="g-card tilt reveal d3" data-cat="sites" data-title="Material delivered" data-sub="Tipper unloading at site" data-video="assets/video-13-1083dc9a.mp4" data-poster="assets/poster-13-9c7cbf00.jpg"><video src="assets/video-13-1083dc9a.mp4" poster="assets/poster-13-9c7cbf00.jpg" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1" style="object-position:center 45%"></video><span class="play-badge" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M6 4l14 8-14 8z"/></svg></span><span class="cap"><b>Material delivered</b><span>Unloading at site</span></span></button>
+    </div>
+    <div class="gallery-note reveal">
+      <p><b>More on Instagram.</b> 198 posts of fleet, sites and land at <b>@nesara_business_official</b>.</p>
+      <a class="btn btn-navy magnet" href="https://www.instagram.com/nesara_business_official" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".5" fill="currentColor"/></svg>
+        Follow on Instagram
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- PROCESS -->
+<section class="section" id="process" style="padding-top:0">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <p class="eyebrow">How it works</p>
+      <h2>From one call to <em>groundwork</em></h2>
+    </div>
+    <div class="steps">
+      <div class="step reveal"><span class="n">1</span><h3>Call or WhatsApp</h3><p>Tell us what you're building or developing — a plot, a site to prepare, or material you need delivered.</p></div>
+      <div class="step reveal d1"><span class="n">2</span><h3>Discuss your site</h3><p>We talk through the location, the ground and what the job needs, and agree the right machines and material.</p></div>
+      <div class="step reveal d2"><span class="n">3</span><h3>Machines &amp; material on site</h3><p>Our excavators and tippers get to work, coordinated by one team until the groundwork is done.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="section contact" id="contact">
+  <div class="wrap contact-grid">
+    <div class="reveal">
+      <p class="eyebrow">Contact</p>
+      <h2>Let's get your project <em>moving.</em></h2>
+      <p>Building a home, developing land, or preparing a site in Puttur or Sullia? Call Nesara and talk to the team directly.</p>
+      <a class="big-phone" href="tel:+919449929214">94499 29214</a>
+      <div class="contact-rows">
+        <a href="https://wa.me/919449929214" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.5 14.4c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.25-.46-2.39-1.47-.88-.79-1.48-1.76-1.65-2.06-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.8.37-.27.3-1.04 1.02-1.04 2.5 0 1.47 1.07 2.9 1.22 3.1.15.2 2.11 3.22 5.1 4.51.71.31 1.27.49 1.7.63.72.23 1.37.2 1.88.12.58-.09 1.76-.72 2.01-1.41.25-.7.25-1.29.17-1.41-.07-.13-.27-.2-.57-.35M12.04 2C6.56 2 2.1 6.45 2.1 11.93c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38a9.9 9.9 0 0 0 4.79 1.22c5.48 0 9.93-4.45 9.93-9.93C21.97 6.45 17.52 2 12.04 2"/></svg>
+          <span><b>WhatsApp us</b><span>Fastest way to share your site location</span></span>
+        </a>
+        <a href="https://www.instagram.com/nesara_business_official" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".5" fill="currentColor"/></svg>
+          <span><b>@nesara_business_official</b><span>See the fleet and sites on Instagram</span></span>
+        </a>
+        <div>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13S3 17 3 10a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+          <span><b>Puttur, Dakshina Kannada</b><span>Karnataka 574202</span></span>
+        </div>
+      </div>
+    </div>
+    <div class="form-card reveal d1">
+      <h3>Send an <em>enquiry</em></h3>
+      <p>Fill this in and it opens WhatsApp with your message ready to send to Nesara.</p>
+      <form id="enquiry">
+        <div class="field"><label for="f-name">Your name</label><input id="f-name" name="name" type="text" autocomplete="name" placeholder="e.g. Ramesh Shetty"></div>
+        <div class="field"><label for="f-service">What do you need?</label>
+          <select id="f-service" name="service">
+            <option>Real Estate Development</option>
+            <option>Earth Movers (excavator work)</option>
+            <option>Construction Materials Supply</option>
+            <option>Something else</option>
+          </select>
+        </div>
+        <div class="field"><label for="f-place">Site / plot location</label><input id="f-place" name="place" type="text" placeholder="e.g. Near Puttur town"></div>
+        <div class="field"><label for="f-msg">Message</label><textarea id="f-msg" name="message" placeholder="Tell us about your project…"></textarea></div>
+        <button class="btn btn-orange magnet" type="submit">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.5 14.4c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.25-.46-2.39-1.47-.88-.79-1.48-1.76-1.65-2.06-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.8.37-.27.3-1.04 1.02-1.04 2.5 0 1.47 1.07 2.9 1.22 3.1.15.2 2.11 3.22 5.1 4.51.71.31 1.27.49 1.7.63.72.23 1.37.2 1.88.12.58-.09 1.76-.72 2.01-1.41.25-.7.25-1.29.17-1.41-.07-.13-.27-.2-.57-.35M12.04 2C6.56 2 2.1 6.45 2.1 11.93c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38a9.9 9.9 0 0 0 4.79 1.22c5.48 0 9.93-4.45 9.93-9.93C21.97 6.45 17.52 2 12.04 2"/></svg>
+          Send via WhatsApp
+        </button>
+        <p class="form-note">Opens WhatsApp — nothing is saved on this page.</p>
+      </form>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot">
+      <a class="brand" href="#top" aria-label="Nesara — back to top">
+        <img src="assets/logo-f9e0dd91.jpg" alt="Nesara logo">
+        <span style="margin:0"><b>NESARA</b><span>Construction &amp; Earth Movers</span></span>
+      </a>
+      <nav class="foot-links" aria-label="Footer">
+        <a href="#services">Services</a><a href="#why">Why Nesara</a><a href="#fleet">Fleet &amp; Work</a><a href="#contact">Contact</a>
+        <a href="https://www.instagram.com/nesara_business_official" target="_blank" rel="noopener">Instagram</a>
+      </nav>
+    </div>
+    <div class="foot-small">
+      <span>Nesara — Construction &amp; Earth Movers, Puttur, Dakshina Kannada 574202</span>
+      <span><a href="tel:+919449929214" style="color:#0b1f3a;text-decoration:none;font-weight:700">94499 29214</a> · @nesara_business_official</span>
+    </div>
+  </div>
+</footer>
+
+<div class="float-bar">
+  <a class="float-call" href="tel:+919449929214">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.79 19.79 0 0 1 2.12 4.18 2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+    Call Now
+  </a>
+  <a class="float-wa" href="https://wa.me/919449929214" target="_blank" rel="noopener">
+    <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.5 14.4c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.25-.46-2.39-1.47-.88-.79-1.48-1.76-1.65-2.06-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.8.37-.27.3-1.04 1.02-1.04 2.5 0 1.47 1.07 2.9 1.22 3.1.15.2 2.11 3.22 5.1 4.51.71.31 1.27.49 1.7.63.72.23 1.37.2 1.88.12.58-.09 1.76-.72 2.01-1.41.25-.7.25-1.29.17-1.41-.07-.13-.27-.2-.57-.35M12.04 2C6.56 2 2.1 6.45 2.1 11.93c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38a9.9 9.9 0 0 0 4.79 1.22c5.48 0 9.93-4.45 9.93-9.93C21.97 6.45 17.52 2 12.04 2"/></svg>
+    WhatsApp
+  </a>
+</div>
+
+<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Video viewer">
+  <button class="lb-close" id="lb-close" aria-label="Close video viewer">✕</button>
+  <figure>
+    <video id="lb-video" controls loop playsinline preload="none"></video>
+    <figcaption id="lb-cap"></figcaption>
+  </figure>
+</div>
+
+<script>
+(function(){
+  "use strict";
+  var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var finePointer = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
+
+  /* SplitText-style hero reveal: wrap words, stagger blur-in */
+  var title = document.getElementById("hero-title");
+  if (title && !reduced) {
+    var nodes = Array.prototype.slice.call(title.childNodes);
+    title.innerHTML = "";
+    var i = 0;
+    nodes.forEach(function(node){
+      var text = node.textContent;
+      var cls = node.nodeType === 1 ? node.className : "";
+      text.split(/(\s+)/).forEach(function(part){
+        if (!part) return;
+        if (/^\s+$/.test(part)) { title.appendChild(document.createTextNode(" ")); return; }
+        var s = document.createElement("span");
+        s.className = "word blur-in" + (cls ? " " + cls : "");
+        s.style.animationDelay = (0.08 * i++) + "s";
+        s.textContent = part;
+        title.appendChild(s);
+      });
+    });
+  }
+
+  /* RotatingText: cycle the three services */
+  var rot = document.getElementById("rot-word");
+  var words = ["Real Estate Development", "Earth Movers", "Construction Materials Supply"];
+  if (rot && !reduced) {
+    var wi = 0;
+    setInterval(function(){
+      if (document.hidden) return;
+      rot.classList.remove("in"); rot.classList.add("out");
+      setTimeout(function(){
+        wi = (wi + 1) % words.length;
+        rot.innerHTML = "<span></span>";
+        rot.firstChild.textContent = words[wi];
+        rot.classList.remove("out"); rot.classList.add("in");
+      }, 340);
+    }, 2800);
+  }
+
+  /* CountUp for verifiable numbers */
+  document.querySelectorAll(".count").forEach(function(el){
+    var target = parseInt(el.getAttribute("data-count"), 10);
+    var suffix = el.getAttribute("data-suffix") || "";
+    if (reduced || !target) return;
+    var start = null, dur = 1400;
+    function fmt(n){ return n.toLocaleString("en-IN") + suffix; }
+    function tick(t){
+      if (!start) start = t;
+      var p = Math.min((t - start) / dur, 1);
+      var eased = 1 - Math.pow(1 - p, 3);
+      el.textContent = fmt(Math.round(target * eased));
+      if (p < 1) requestAnimationFrame(tick);
+    }
+    requestAnimationFrame(tick);
+  });
+
+  /* LogoLoop marquee: duplicate track for seamless loop */
+  var track = document.getElementById("marquee-track");
+  if (track && !reduced) track.innerHTML += track.innerHTML;
+
+  /* ScrollReveal */
+  var revealEls = document.querySelectorAll(".reveal");
+  if (reduced || !("IntersectionObserver" in window)) {
+    revealEls.forEach(function(el){ el.classList.add("in"); });
+  } else {
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(e){
+        if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); }
+      });
+    }, { threshold: 0.12, rootMargin: "0px 0px -40px 0px" });
+    revealEls.forEach(function(el){ io.observe(el); });
+  }
+
+  /* SpotlightCard: orange glow follows cursor on service cards */
+  if (finePointer && !reduced) {
+    document.querySelectorAll(".spotlight").forEach(function(card){
+      card.addEventListener("pointermove", function(e){
+        var r = card.getBoundingClientRect();
+        card.style.setProperty("--mx", ((e.clientX - r.left) / r.width * 100) + "%");
+        card.style.setProperty("--my", ((e.clientY - r.top) / r.height * 100) + "%");
+      });
+    });
+
+    /* TiltedCard: subtle 3D tilt on gallery cards */
+    document.querySelectorAll(".tilt").forEach(function(card){
+      card.addEventListener("pointermove", function(e){
+        var r = card.getBoundingClientRect();
+        var rx = ((e.clientY - r.top) / r.height - 0.5) * -7;
+        var ry = ((e.clientX - r.left) / r.width - 0.5) * 7;
+        card.style.transform = "rotateX(" + rx + "deg) rotateY(" + ry + "deg) translateY(-4px)";
+        card.style.boxShadow = "0 22px 44px rgba(11,31,58,.22)";
+      });
+      card.addEventListener("pointerleave", function(){
+        card.style.transform = ""; card.style.boxShadow = "";
+      });
+    });
+
+    /* Magnet buttons */
+    document.querySelectorAll(".magnet").forEach(function(btn){
+      btn.addEventListener("pointermove", function(e){
+        var r = btn.getBoundingClientRect();
+        var dx = (e.clientX - r.left - r.width / 2) * 0.18;
+        var dy = (e.clientY - r.top - r.height / 2) * 0.28;
+        btn.style.transform = "translate(" + dx + "px," + dy + "px)";
+      });
+      btn.addEventListener("pointerleave", function(){ btn.style.transform = ""; });
+    });
+  }
+
+  /* Gallery filter */
+  var chips = document.querySelectorAll(".chip");
+  var cards = document.querySelectorAll(".g-card");
+  chips.forEach(function(chip){
+    chip.addEventListener("click", function(){
+      chips.forEach(function(c){ c.setAttribute("aria-pressed", "false"); });
+      chip.setAttribute("aria-pressed", "true");
+      var f = chip.getAttribute("data-filter");
+      cards.forEach(function(card){
+        var show = f === "all" || card.getAttribute("data-cat") === f;
+        card.classList.toggle("hide", !show);
+        if (show) card.classList.add("in");
+      });
+    });
+  });
+
+  /* Lightbox: plays the clip larger, with controls */
+  var lb = document.getElementById("lightbox");
+  var lbVideo = document.getElementById("lb-video");
+  var lbCap = document.getElementById("lb-cap");
+  var lastFocus = null;
+  cards.forEach(function(card){
+    card.addEventListener("click", function(){
+      lbVideo.poster = card.getAttribute("data-poster");
+      lbVideo.src = card.getAttribute("data-video");
+      lbVideo.setAttribute("aria-label", card.getAttribute("data-title"));
+      lbCap.textContent = card.getAttribute("data-title") + " — " + card.getAttribute("data-sub");
+      lastFocus = card;
+      lb.classList.add("open");
+      var pr = lbVideo.play(); if (pr && pr.catch) pr.catch(function(){});
+      document.getElementById("lb-close").focus();
+    });
+  });
+  function closeLb(){
+    lb.classList.remove("open");
+    lbVideo.pause();
+    lbVideo.removeAttribute("src");
+    lbVideo.load();
+    if (lastFocus) lastFocus.focus();
+  }
+  document.getElementById("lb-close").addEventListener("click", closeLb);
+  lb.addEventListener("click", function(e){ if (e.target === lb) closeLb(); });
+  document.addEventListener("keydown", function(e){
+    if (e.key === "Escape" && lb.classList.contains("open")) closeLb();
+  });
+
+
+  /* Videos: play only while on screen; posters carry the layout.
+     Reduced-motion / data-saver visitors get posters + controls instead. */
+  var saveData = !!(navigator.connection && navigator.connection.saveData);
+  var heroVideo = document.getElementById("hero-video");
+  var autoVideos = Array.prototype.slice.call(document.querySelectorAll(".auto-video, .g-card video"));
+  if (reduced || saveData) {
+    if (heroVideo) { heroVideo.removeAttribute("autoplay"); heroVideo.pause(); heroVideo.controls = true; }
+    document.querySelectorAll(".auto-video").forEach(function(v){ v.controls = true; });
+  } else if ("IntersectionObserver" in window) {
+    var vio = new IntersectionObserver(function(entries){
+      entries.forEach(function(e){
+        var v = e.target;
+        if (e.isIntersecting) {
+          var pr = v.play(); if (pr && pr.catch) pr.catch(function(){});
+        } else { v.pause(); }
+      });
+    }, { threshold: 0.35 });
+    autoVideos.forEach(function(v){ vio.observe(v); });
+    if (heroVideo) vio.observe(heroVideo);
+    document.querySelectorAll(".g-card").forEach(function(card){
+      var v = card.querySelector("video");
+      v.addEventListener("playing", function(){ card.classList.add("playing"); });
+      v.addEventListener("pause", function(){ card.classList.remove("playing"); });
+    });
+  }
+
+  /* PatternWaves (React Bits effect, recreated in vanilla WebGL):
+     silk dot-pattern waves over the hero, cursor wake ripples + click splash.
+     Navy ink with orange crests on transparent, faded at the edges. */
+  (function patternWaves(){
+    var canvas = document.getElementById("pattern-waves");
+    if (!canvas) return;
+    var gl = canvas.getContext("webgl", { alpha: true, antialias: false, depth: false, stencil: false });
+    if (!gl) return;
+    var MAXR = 14;
+    var vs = "attribute vec2 p;varying vec2 vUv;void main(){vUv=p*0.5+0.5;gl_Position=vec4(p,0.,1.);}";
+    var fs = [
+      "precision highp float;",
+      "varying vec2 vUv;",
+      "uniform vec2 uRes;uniform float uTime;uniform float uIntro;",
+      "uniform vec4 uRip[" + MAXR + "];",
+      "float silk(vec2 q,float t){",
+      " float v=sin(q.x*2.1+t*0.9)+sin(q.y*2.7-t*0.7)+sin((q.x+q.y)*1.6+t*0.55)+sin(length(q-vec2(2.6,1.4))*2.2-t*0.8);",
+      " return v*0.25;}",
+      "void main(){",
+      " vec2 px=vUv*uRes;",
+      " float spacing=26.0;",
+      " vec2 cell=floor(px/spacing);",
+      " vec2 centre=(cell+0.5)*spacing;",
+      " vec2 q=centre/uRes.y*3.2;",
+      " float h=silk(q,uTime);",
+      " for(int i=0;i<" + MAXR + ";i++){",
+      "  vec4 r=uRip[i];float age=uTime-r.z;",
+      "  if(r.w>0.0&&age>0.0&&age<2.4){",
+      "   float d=distance(centre,r.xy);",
+      "   float ring=sin(d*0.11-age*7.0)*exp(-age*1.7)*exp(-d/190.0);",
+      "   h+=ring*r.w;}}",
+      " float crest=smoothstep(-0.15,0.95,h);",
+      " float radius=mix(0.9,3.8,crest);",
+      " float d=distance(px,centre+vec2(0.0,h*7.0));",
+      " float dot=1.0-smoothstep(radius-0.8,radius+0.8,d);",
+      " vec2 e=min(vUv,1.0-vUv);",
+      " float fade=smoothstep(0.0,0.16,min(e.x,e.y));",
+      " float alpha=dot*mix(0.18,0.88,crest)*fade*uIntro;",
+      " vec3 navy=vec3(0.043,0.122,0.227);",
+      " vec3 orange=vec3(0.918,0.345,0.047);",
+      " vec3 col=mix(navy,orange,smoothstep(0.55,1.05,h));",
+      " gl_FragColor=vec4(col,alpha);",
+      "}"
+    ].join("\n");
+    function shader(type, src){
+      var sh = gl.createShader(type); gl.shaderSource(sh, src); gl.compileShader(sh);
+      return gl.getShaderParameter(sh, gl.COMPILE_STATUS) ? sh : null;
+    }
+    var prog = gl.createProgram();
+    var vsh = shader(gl.VERTEX_SHADER, vs), fsh = shader(gl.FRAGMENT_SHADER, fs);
+    if (!vsh || !fsh) return;
+    gl.attachShader(prog, vsh); gl.attachShader(prog, fsh); gl.linkProgram(prog);
+    if (!gl.getProgramParameter(prog, gl.LINK_STATUS)) return;
+    gl.useProgram(prog);
+    var buf = gl.createBuffer();
+    gl.bindBuffer(gl.ARRAY_BUFFER, buf);
+    gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1,-1, 1,-1, -1,1, 1,1]), gl.STATIC_DRAW);
+    var loc = gl.getAttribLocation(prog, "p");
+    gl.enableVertexAttribArray(loc); gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
+    gl.enable(gl.BLEND); gl.blendFunc(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA);
+    var uRes = gl.getUniformLocation(prog, "uRes");
+    var uTime = gl.getUniformLocation(prog, "uTime");
+    var uIntro = gl.getUniformLocation(prog, "uIntro");
+    var uRip = gl.getUniformLocation(prog, "uRip");
+    var ripples = new Float32Array(MAXR * 4);
+    var ripIdx = 0, start = performance.now(), raf = 0, running = false, visible = true;
+    function now(){ return (performance.now() - start) / 1000 * 0.55; }
+    function resize(){
+      var r = canvas.parentElement.getBoundingClientRect();
+      var dpr = Math.min(window.devicePixelRatio || 1, 1.5);
+      var w = Math.max(2, Math.round(r.width * dpr)), h = Math.max(2, Math.round(r.height * dpr));
+      if (canvas.width !== w || canvas.height !== h) { canvas.width = w; canvas.height = h; gl.viewport(0, 0, w, h); }
+    }
+    function draw(){
+      resize();
+      var t = now();
+      gl.uniform2f(uRes, canvas.width, canvas.height);
+      gl.uniform1f(uTime, t);
+      gl.uniform1f(uIntro, Math.min(1, t / 1.4));
+      gl.uniform4fv(uRip, ripples);
+      gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT);
+      gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
+    }
+    function loop(){ if (!running) return; draw(); raf = requestAnimationFrame(loop); }
+    function setRunning(on){
+      if (on === running) return;
+      running = on;
+      if (on) { canvas.classList.add("on"); raf = requestAnimationFrame(loop); }
+      else cancelAnimationFrame(raf);
+    }
+    function addRipple(clientX, clientY, strength){
+      var r = canvas.getBoundingClientRect();
+      var dpr = canvas.width / Math.max(1, r.width);
+      var i = ripIdx * 4; ripIdx = (ripIdx + 1) % MAXR;
+      ripples[i] = (clientX - r.left) * dpr;
+      ripples[i + 1] = (r.height - (clientY - r.top)) * dpr;
+      ripples[i + 2] = now();
+      ripples[i + 3] = strength;
+      if (reduced) draw();
+    }
+    var hero = canvas.parentElement, lastX = -999, lastY = -999, lastT = 0;
+    hero.addEventListener("pointermove", function(e){
+      var t = performance.now();
+      if (t - lastT < 70) return;
+      if (Math.hypot(e.clientX - lastX, e.clientY - lastY) < 26) return;
+      lastX = e.clientX; lastY = e.clientY; lastT = t;
+      addRipple(e.clientX, e.clientY, 0.6);
+    }, { passive: true });
+    hero.addEventListener("pointerdown", function(e){ addRipple(e.clientX, e.clientY, 1.5); }, { passive: true });
+    window.addEventListener("resize", function(){ if (reduced) draw(); });
+    document.addEventListener("visibilitychange", function(){ setRunning(visible && !document.hidden && !reduced); });
+    if ("IntersectionObserver" in window) {
+      new IntersectionObserver(function(en){
+        visible = en[0].isIntersecting;
+        setRunning(visible && !document.hidden && !reduced);
+      }, { threshold: 0.02 }).observe(canvas);
+    }
+    if (reduced) { resize(); draw(); canvas.classList.add("on"); }
+    else setRunning(true);
+  })();
+
+  /* Enquiry form -> WhatsApp */
+  document.getElementById("enquiry").addEventListener("submit", function(e){
+    e.preventDefault();
+    var name = document.getElementById("f-name").value.trim();
+    var service = document.getElementById("f-service").value;
+    var place = document.getElementById("f-place").value.trim();
+    var msg = document.getElementById("f-msg").value.trim();
+    var lines = ["Hello Nesara, I have an enquiry."];
+    if (name) lines.push("Name: " + name);
+    lines.push("I need: " + service);
+    if (place) lines.push("Site / plot location: " + place);
+    if (msg) lines.push("Message: " + msg);
+    window.open("https://wa.me/919449929214?text=" + encodeURIComponent(lines.join("\n")), "_blank", "noopener");
+  });
+})();
+</script>
+</body>
+</html>

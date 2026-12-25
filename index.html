@@ -245,10 +245,16 @@ footer{background:#f1f5f9;color:#475569;padding:52px 0 110px;border-top:1px soli
     .hero h1{font-size:clamp(3.2rem,15.5vw,4.1rem);max-width:11ch;margin-top:14px}
   .rotator{margin:12px 0 10px}
   .hero-sub{line-height:1.55}
-  .hero-ctas{margin-top:20px}
-  .hero-proof{gap:18px 28px}
-  .brand b{font-size:1.28rem}
-  .brand span{font-size:.56rem}
+  .hero-ctas{margin-top:20px;flex-direction:column;align-items:stretch}
+  .hero-ctas .btn{width:100%}
+  .hero-proof{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 18px;margin-top:36px;padding-top:22px;border-top-color:rgba(255,255,255,.45)}
+  .hero-proof div b{font-size:1.85rem;color:#fff;text-shadow:0 2px 14px rgba(0,0,0,.55)}
+  .hero-proof div>span{font-size:.64rem;letter-spacing:.1em;line-height:1.5;color:rgba(255,255,255,.92);text-shadow:0 1px 10px rgba(0,0,0,.6)}
+  .nav-in{gap:10px;min-height:64px}
+  .brand{gap:9px;min-width:0}
+  .brand img{width:44px;height:40px}
+  .brand b{font-size:1.15rem;white-space:nowrap}
+  .brand span{font-size:.5rem;letter-spacing:.12em;white-space:nowrap}
   .strip{grid-template-columns:1fr;margin-top:20px}
   .service,.service.flip{grid-template-columns:1fr}
   .service.flip .service-media{order:0}
@@ -258,11 +264,17 @@ footer{background:#f1f5f9;color:#475569;padding:52px 0 110px;border-top:1px soli
   .gallery{grid-template-columns:repeat(2,1fr);gap:12px}
   .float-bar{display:flex}
   .btn-call span{display:none}
-  .btn-call{padding:11px 15px}
+  .btn-call{width:48px;height:48px;min-height:48px;padding:0;border-radius:50%;flex:none}
+  html,body{overflow-x:clip}
   .why-media{gap:12px}
   .why-badge{left:12px}
   .form-card{padding:26px 22px}
   footer{padding-bottom:130px}
+}
+@media (max-width:380px){
+  .brand span{font-size:.46rem}
+  .hero h1{font-size:2.9rem}
+  .hero-proof div b{font-size:1.6rem}
 }
 @media (prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
